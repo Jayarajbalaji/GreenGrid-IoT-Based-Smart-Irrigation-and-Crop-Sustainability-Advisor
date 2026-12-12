@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "smart_banana": {
+      ".read": true,
+      "sensor_readings": {
+        "latest": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['Moisture_Percentage', 'Temperature_C', 'EC_Value', 'pH_Level', 'Nitrogen_mg_kg', 'Phosphorus_mg_kg', 'Potassium_mg_kg'])"
+        },
+        "history": {
+          ".write": true
+        }
+      },
+      "motor_control": {
+        "commands": {
+          "relay_1": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['desired_state', 'command_id', 'updated_at']) && newData.child('desired_state').isBoolean()"
+          },
+          "relay_2": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['desired_state', 'command_id', 'updated_at']) && newData.child('desired_state').isBoolean()"
+          },
+          "emergency_stop": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['active', 'command_id', 'timestamp']) && newData.child('active').isBoolean()"
+          }
+        },
+        "status": {
+          "relay_1": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['state', 'confirmed', 'updated_at']) && (newData.child('state').val() === 'ON' || newData.child('state').val() === 'OFF')"
+          },
+          "relay_2": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['state', 'confirmed', 'updated_at']) && (newData.child('state').val() === 'ON' || newData.child('state').val() === 'OFF')"
+          }
+        }
+      }
+    },
+    "sensor_readings": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

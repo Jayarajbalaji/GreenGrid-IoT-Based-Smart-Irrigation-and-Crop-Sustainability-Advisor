@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+backend/venv/
+*.egg-info/
+
+# Environment & Secrets (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+Dashboard/.env.local
+Dashboard/.env.*.local
+*serviceAccountKey*.json
+backend/serviceAccountKey.json
+backend/venv/serviceAccountKey.json
+
+# Frontend
+Dashboard/node_modules/
+Dashboard/dist/
+Dashboard/dist-ssr/
+*.local
+
+# Backups & temporary archives
+backups/
+*.bak
+calendar_source_review*/
+calendar_source_review.zip
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase credentials
+**/serviceAccountKey.json
+**/*firebase-adminsdk*.json
+**/*service-account*.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+
+# Firebase cache
+.firebase/
+firebase-debug.log*
+
+# Backups
+backups/
+*.bak
+*_backup.py
+virtual_sensor_step11_backup.py
+calendar_source_review*/
+calendar_source_review.zip
+
+# Generated dataset
+banana_crop_sensor_dataset.csv
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+ESP32_LORAWAN_INTEGRATION.md

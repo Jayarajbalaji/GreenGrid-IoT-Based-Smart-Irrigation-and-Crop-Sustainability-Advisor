@@ -1,0 +1,54 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "smart_banana": {
+      ".read": "auth != null",
+      "sensor_readings": {
+        "latest": {
+          ".write": "auth != null && (auth.token.role == 'backend' || auth.token.role == 'device')",
+          ".validate": "newData.hasChildren(['Moisture_Percentage', 'Temperature_C', 'EC_Value', 'pH_Level', 'Nitrogen_mg_kg', 'Phosphorus_mg_kg', 'Potassium_mg_kg', 'timestamp'])"
+        },
+        "history": {
+          ".write": "auth != null && auth.token.role == 'backend'",
+          ".indexOn": ["timestamp"]
+        }
+      },
+      "predictions": {
+        "latest": {
+          ".write": "auth != null && auth.token.role == 'backend'"
+        }
+      },
+      "motor_control": {
+        "commands": {
+          "relay_1": {
+            ".write": "auth != null && (auth.token.role == 'operator' || auth.token.role == 'backend')",
+            ".validate": "newData.hasChildren(['desired_state', 'command_id', 'updated_at']) && newData.child('desired_state').isBoolean()"
+          },
+          "relay_2": {
+            ".write": "auth != null && (auth.token.role == 'operator' || auth.token.role == 'backend')",
+            ".validate": "newData.hasChildren(['desired_state', 'command_id', 'updated_at']) && newData.child('desired_state').isBoolean()"
+          },
+          "emergency_stop": {
+            ".write": "auth != null && (auth.token.role == 'operator' || auth.token.role == 'backend')",
+            ".validate": "newData.hasChildren(['active', 'command_id', 'timestamp']) && newData.child('active').isBoolean()"
+          }
+        },
+        "status": {
+          "relay_1": {
+            ".write": "auth != null && auth.token.role == 'controller'",
+            ".validate": "newData.hasChildren(['state', 'confirmed', 'updated_at']) && (newData.child('state').val() === 'ON' || newData.child('state').val() === 'OFF')"
+          },
+          "relay_2": {
+            ".write": "auth != null && auth.token.role == 'controller'",
+            ".validate": "newData.hasChildren(['state', 'confirmed', 'updated_at']) && (newData.child('state').val() === 'ON' || newData.child('state').val() === 'OFF')"
+          }
+        },
+        "controller_heartbeat": {
+          ".write": "auth != null && auth.token.role == 'controller'",
+          ".validate": "newData.hasChildren(['device_id', 'timestamp', 'state'])"
+        }
+      }
+    }
+  }
+}

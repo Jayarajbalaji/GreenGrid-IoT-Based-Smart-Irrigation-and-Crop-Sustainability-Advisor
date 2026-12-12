@@ -1,0 +1,830 @@
+
+/* ==========================================
+   UZHAVANAI - FARM ACTIVITY CALENDAR
+========================================== */
+
+.fac {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: var(--slate-800);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.fac-header,
+.fac-panel-heading,
+.fac-calendar-header,
+.fac-progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fac-header h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.fac-header p {
+    font-size: 13px;
+    color: var(--slate-500);
+    margin-top: 4px;
+}
+
+.fac h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fac-button {
+    border: 1px solid var(--slate-200);
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-700);
+    transition: background 0.15s ease;
+}
+
+.fac-button:hover:not(:disabled) {
+    background: var(--primary-emerald-light);
+    border-color: var(--primary-emerald);
+    color: var(--primary-emerald-dark);
+}
+
+.fac-button:focus-visible,
+.fac-day:focus-visible {
+    outline: 2px solid var(--primary-emerald);
+    outline-offset: 2px;
+}
+
+.fac-panel {
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.fac-date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.fac-planting {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.fac-harvest {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+}
+
+.fac-planting h3,
+.fac-harvest h3 {
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.fac-planting h3 {
+    color: #047857;
+}
+
+.fac-harvest h3 {
+    color: #7e22ce;
+}
+
+.fac-label {
+    color: var(--slate-500);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fac-status {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--slate-100);
+    color: var(--slate-700);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fac-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.fac-metrics > div {
+    padding: 14px;
+    background: var(--slate-50);
+    border-radius: 10px;
+}
+
+.fac-metrics span {
+    display: block;
+    color: var(--slate-500);
+    font-size: 12px;
+}
+
+.fac-metrics strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.fac-progress-label {
+    font-size: 12px;
+    color: var(--slate-600);
+    margin-bottom: 8px;
+}
+
+.fac-progress {
+    display: block;
+    width: 100%;
+    height: 9px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    appearance: none;
+    background: var(--slate-100);
+}
+
+.fac-progress::-webkit-progress-bar {
+    background: var(--slate-100);
+}
+
+.fac-progress::-webkit-progress-value {
+    background: var(--primary-emerald);
+    border-radius: 20px;
+}
+
+.fac-progress::-moz-progress-bar {
+    background: var(--primary-emerald);
+    border-radius: 20px;
+}
+
+/* MONTHLY CALENDAR */
+
+.fac-calendar-header {
+    margin-bottom: 18px;
+}
+
+.fac-calendar-header h3 {
+    font-size: 19px;
+}
+
+.fac-navigation {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.fac-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.fac-weekday {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-500);
+    padding: 8px 0;
+}
+
+.fac-day {
+    min-height: 72px;
+    border: 1px solid var(--slate-200);
+    background: #ffffff;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--slate-800);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s ease;
+}
+
+.fac-day:hover {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+}
+
+.fac-empty {
+    min-height: 72px;
+}
+
+.fac-past {
+    background: var(--slate-50);
+    color: var(--slate-500);
+}
+
+.fac-today {
+    border-color: #059669;
+    color: #047857;
+}
+
+.fac-selected {
+    background: #ecfdf5;
+    border-color: #059669;
+    box-shadow: inset 0 0 0 1px #059669;
+    color: #047857;
+}
+
+.fac-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    min-height: 8px;
+    flex-wrap: wrap;
+}
+
+.fac-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fac-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 18px 0 12px;
+}
+
+.fac-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--slate-600);
+}
+
+/* PUMP DETAILS */
+
+.fac-irrigation {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.fac-irrigation h3 {
+    color: #0369a1;
+    margin-top: 5px;
+}
+
+.fac-fertigation {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.fac-fertigation h3 {
+    color: #b45309;
+    margin-top: 5px;
+}
+
+.fac-placeholder {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px dashed var(--slate-300);
+    border-radius: 9px;
+    color: var(--slate-500);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.fac-error {
+    padding: 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.fac-footer {
+    text-align: center;
+    color: var(--slate-500);
+    font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 640px) {
+
+    .fac {
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .fac-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .fac-header h2 {
+        font-size: 19px;
+    }
+
+    .fac-date-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .fac-panel {
+        padding: 12px;
+    }
+
+    .fac-metrics {
+        gap: 6px;
+    }
+
+    .fac-metrics > div {
+        padding: 9px;
+    }
+
+    .fac-metrics strong {
+        font-size: 17px;
+    }
+
+    .fac-metrics span {
+        font-size: 10px;
+    }
+
+    .fac-calendar-header {
+        flex-wrap: wrap;
+    }
+
+    .fac-calendar-grid {
+        gap: 3px;
+    }
+
+    .fac-day,
+    .fac-empty {
+        min-height: 48px;
+    }
+
+    .fac-day {
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .fac-weekday {
+        font-size: 10px;
+    }
+
+    .fac-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .fac-indicators {
+        gap: 2px;
+    }
+
+    .fac-legend {
+        gap: 10px;
+    }
+}
+/* ==========================================
+   PLANTING DATE EDITOR
+========================================== */
+
+.fac-edit-button {
+    padding: 6px 12px;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #047857;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fac-edit-button:hover:not(:disabled) {
+    background: #d1fae5;
+}
+
+.fac-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-color: #a7f3d0;
+    background: #f8fffb;
+}
+
+.fac-date-input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.fac-date-input:focus {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+}
+
+.fac-harvest-preview {
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #e9d5ff;
+    border-radius: 9px;
+    background: #faf5ff;
+    color: #7e22ce;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fac-editor-notice {
+    padding: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.fac-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fac-save-button {
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: #059669;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fac-save-button:hover:not(:disabled) {
+    background: #047857;
+}
+
+.fac-success {
+    padding: 12px;
+    border: 1px solid #a7f3d0;
+    border-radius: 9px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 13px;
+}
+
+/* ==========================================
+   PUMP CARDS, STATISTICS & ACTIVITY TIMELINE
+========================================== */
+
+.fac-metrics-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.fac-metric-sm {
+    font-size: 16px !important;
+}
+
+.fac-selected-header {
+    padding-top: 6px;
+    border-top: 1px solid var(--slate-200);
+}
+
+.fac-pump-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.fac-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fac-pill-on {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.fac-pill-off {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.fac-pill-warn {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.fac-pill-muted {
+    background: #ffffff;
+    color: var(--slate-600);
+    border: 1px solid var(--slate-200);
+}
+
+.fac-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.fac-kv-grid > div {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.fac-kv-grid span {
+    display: block;
+    font-size: 11px;
+    color: var(--slate-500);
+    font-weight: 600;
+}
+
+.fac-kv-grid strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--slate-800);
+    overflow-wrap: anywhere;
+}
+
+.fac-ai-summary {
+    margin-bottom: 14px;
+}
+
+.fac-fertilizer-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+}
+
+.fac-fertilizer-list {
+    list-style: none;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fac-fertilizer-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+
+.fac-warning-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fac-empty-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--slate-50);
+    border: 1px dashed var(--slate-300);
+    color: var(--slate-500);
+    font-size: 12px;
+}
+
+.fac-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+}
+
+.fac-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+}
+
+.fac-table th,
+.fac-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--slate-200);
+    white-space: nowrap;
+}
+
+.fac-table th {
+    background: var(--slate-50);
+    color: var(--slate-600);
+    font-weight: 700;
+}
+
+.fac-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fac-timeline {
+    list-style: none;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fac-timeline-item {
+    padding: 12px 14px;
+    border: 1px solid var(--slate-200);
+    border-radius: 11px;
+    background: var(--slate-50);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fac-timeline-item h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--slate-800);
+}
+
+.fac-timeline-item p {
+    font-size: 12px;
+    color: var(--slate-600);
+    line-height: 1.5;
+}
+
+.fac-timeline-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fac-timeline-time {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate-600);
+}
+
+.fac-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.fac-badge-irrigation { background: #e0f2fe; color: #0369a1; }
+.fac-badge-fertigation { background: #fef3c7; color: #b45309; }
+.fac-badge-crop { background: #d1fae5; color: #047857; }
+.fac-badge-danger { background: #fee2e2; color: #b91c1c; }
+.fac-badge-warning { background: #ffedd5; color: #c2410c; }
+.fac-badge-neutral { background: #e2e8f0; color: #334155; }
+
+.fac-status-completed { background: #d1fae5; color: #047857; }
+.fac-status-running { background: #dbeafe; color: #1d4ed8; }
+.fac-status-scheduled { background: #e0f2fe; color: #0369a1; }
+.fac-status-warning { background: #fef3c7; color: #b45309; }
+.fac-status-danger { background: #fee2e2; color: #b91c1c; }
+
+@media (max-width: 900px) {
+    .fac-metrics-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .fac-kv-grid,
+    .fac-metrics-5 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fac-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    background: var(--slate-50);
+}
+
+.fac-mode-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fac-pill-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.fac-controls-panel {
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.fac-calibration-form,
+.fac-automation-toggles {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fac-calibration-form h4,
+.fac-automation-toggles h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--slate-800);
+}
+
+.fac-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    background: var(--slate-50);
+    cursor: pointer;
+}
+
+.fac-toggle-row span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fac-toggle-row strong {
+    font-size: 13px;
+    color: var(--slate-800);
+}
+
+.fac-toggle-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #059669;
+}
+
+.fac-card-actions {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}

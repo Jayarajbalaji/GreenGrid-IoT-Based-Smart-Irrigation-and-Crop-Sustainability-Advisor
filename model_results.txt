@@ -1,0 +1,40 @@
+SMART BANANA FARMING - MODEL RESULTS
+==================================================
+
+Total records: 100000
+Training records: 80000
+Testing records: 20000
+
+Accuracy: 100.00%
+Precision: 100.00%
+Recall: 100.00%
+F1 Score: 100.00%
+
+CLASSIFICATION REPORT
+                       precision    recall  f1-score   support
+
+          Acidic_Soil       1.00      1.00      1.00      1589
+        Alkaline_Soil       1.00      1.00      1.00      1632
+              Healthy       1.00      1.00      1.00      4781
+        High_Salinity       1.00      1.00      1.00      1617
+     High_Temperature       1.00      1.00      1.00      1591
+      Multiple_Issues       1.00      1.00      1.00       808
+  Nitrogen_Deficiency       1.00      1.00      1.00      1605
+Phosphorus_Deficiency       1.00      1.00      1.00      1618
+ Potassium_Deficiency       1.00      1.00      1.00      1585
+         Water_Stress       1.00      1.00      1.00      1597
+         Waterlogging       1.00      1.00      1.00      1577
+
+             accuracy                           1.00     20000
+            macro avg       1.00      1.00      1.00     20000
+         weighted avg       1.00      1.00      1.00     20000
+
+FEATURE IMPORTANCE
+   Sensor_Parameter  Importance
+Moisture_Percentage    0.246812
+           pH_Level    0.197873
+    Potassium_mg_kg    0.132778
+      Temperature_C    0.120269
+           EC_Value    0.100812
+     Nitrogen_mg_kg    0.100742
+   Phosphorus_mg_kg    0.100713
