@@ -40,7 +40,12 @@ INTERVAL = 30
 
 DEVICE_ID = "BANANA_VIRTUAL_ESP32_01"
 
-API_TIMEOUT = 15
+API_TIMEOUT = 120
+
+API_KEY = os.environ.get(
+    "UZHAVANAI_API_KEY",
+    ""
+).strip()
 
 MOTOR_STATUS_PATH = "smart_banana/motor_control/status"
 MOTOR_BASE_PATH = "smart_banana/motor_control"
@@ -355,11 +360,13 @@ def send_to_api(readings):
     }
 
     try:
-
         response = requests.post(
-            API_URL,
-            json=payload,
-            timeout=API_TIMEOUT
+                API_URL,
+                json=payload,
+                headers={
+                "X-API-Key": API_KEY
+        } if API_KEY else {},
+        timeout=API_TIMEOUT
         )
 
         response.raise_for_status()
