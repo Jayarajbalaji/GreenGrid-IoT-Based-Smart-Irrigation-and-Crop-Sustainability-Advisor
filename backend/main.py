@@ -6,7 +6,8 @@ import pandas as pd
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
+from backend.auth import verify_api_access
 from pydantic import BaseModel, Field, ConfigDict
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -311,8 +312,10 @@ def health_check():
 # ============================================================
 
 @app.post("/predict")
-def predict_soil(reading: SoilReading):
-
+def predict_soil(
+    reading: SoilReading,
+    access: dict = Depends(verify_api_access)
+):
     try:
 
         # ----------------------------------------------------
@@ -682,7 +685,7 @@ def api_info():
 
         "sensor_type": "Python Virtual Sensor",
 
-        "future_hardware": "ESP32 with LoRaWAN"
+        "future_hardware": "ESP32 with Wi-Fi and RS485 Modbus RTU"
     }
 
 
